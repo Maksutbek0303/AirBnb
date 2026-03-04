@@ -3,6 +3,15 @@ from .models import (UserProfile, City, Service, Property,
                      PropertyImage, Booking, Review)
 from rest_framework_simplejwt.tokens import RefreshToken
 from django.contrib.auth import authenticate
+from django.conf import settings
+import os
+import joblib
+
+model_path = os.path.join(settings.BASE_DIR, 'airbnb_model.pkl')
+model = joblib.load(model_path)
+
+vec_path = os.path.join(settings.BASE_DIR, 'airbnb_vec.pkl')
+vec = joblib.load(vec_path)
 
 
 class UserRegisterSerializer(serializers.ModelSerializer):
@@ -108,9 +117,14 @@ class ReviewCreateSerializer(serializers.ModelSerializer):
 class ReviewSerializer(serializers.ModelSerializer):
     guest = UserProfileSerializer()
     created_at = serializers.DateTimeField(format='%d-%m-%Y %H:%M')
+    check_comments = serializers.SerializerMethodField()
     class Meta:
         model = Review
-        fields = ['id', 'guest', 'rating', 'comment', 'created_at']
+        fields = ['id', 'guest', 'rating', 'comment',
+                  'check_comments', 'created_at',]
+
+    def get_check_comments(self, obj):
+        return model.predict(vec.transform([obj.comment]))
 
 
 class PropertyDetailSerializer(serializers.ModelSerializer):

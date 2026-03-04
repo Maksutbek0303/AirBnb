@@ -5,7 +5,7 @@ from .serializers import ( CityListSerializer,UserRegisterSerializer,
                           CityDetailSerializer,PropertyListSerializer, BookingCreateSerializer
                           ,PropertyDetailSerializer, LoginSerializer,ReviewCreateSerializer,
                           BookingStatusListSerializer, BookingStatusDetailSerializer,
-                           UserProfileEditSerializer)
+                           UserProfileEditSerializer, ReviewSerializer)
 from .permissions import GuestPermission, HostPermission
 from rest_framework import viewsets, generics, status, permissions
 from django_filters.rest_framework import DjangoFilterBackend
@@ -138,4 +138,9 @@ class ReviewEditAPIView(generics.RetrieveUpdateDestroyAPIView):
 
     def get_queryset(self):
         return Review.objects.filter(guest=self.request.user)
+
+
+class ReviewAPIView(generics.ListAPIView):
+    queryset = Review.objects.all()
+    serializer_class = ReviewSerializer
 

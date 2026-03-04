@@ -1,13 +1,17 @@
+from codecs import namereplace_errors
+
 from django.urls import path, include
 from rest_framework import routers
 from .views import (CityListAPIView,RegisterView,UserProfileEditView,
                     PropertyDetailAPIView, BookingCreateAPView, ReviewCreateAPIView,
                     PropertyListAPIView, CityDetailAPIView, LogoutView,
                     CustomLoginView, ReviewEditAPIView, BookingStatusListView,
-                    BookingStatusDetailView, BookingStatusHostView, BookingStatusListHostView)
+                    BookingStatusDetailView, BookingStatusHostView, BookingStatusListHostView,
+                    ReviewAPIView)
 
 
-router = routers.DefaultRouter()
+router = routers.SimpleRouter()
+
 # router.register('booking_host', BookingStatusHostViewSet)
 router.register('users', UserProfileEditView)
 
@@ -28,7 +32,8 @@ urlpatterns = [
     path('booking/status/', BookingStatusListView.as_view(), name='booking_list'),
     path('booking/status/<int:pk>/', BookingStatusDetailView.as_view(), name='booking_detail'),
     path('booking_host/', BookingStatusListHostView.as_view(), name='host_booking_list'),
-    path('booking_host/<int:pk>/', BookingStatusHostView.as_view(), name='host_booking')
+    path('booking_host/<int:pk>/', BookingStatusHostView.as_view(), name='host_booking'),
+    path('review_list/', ReviewAPIView().as_view(), name= 'review_list')
 
 
 ]
